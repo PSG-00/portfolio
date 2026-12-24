@@ -54,7 +54,9 @@ export default function ProjectSection({ project }) {
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-64 sm:h-80 object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  className={project.id === 'formlimpic'
+                    ? 'w-full aspect-[1768/790] object-contain'
+                    : 'w-full h-64 sm:h-80 object-cover object-top transition-transform duration-500 group-hover:scale-105'}
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t   to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-4">

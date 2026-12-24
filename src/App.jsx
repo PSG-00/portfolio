@@ -5,11 +5,15 @@ import Navbar from './components/Common/Navbar';
 import HeroSection from './components/Header/HeroSection';
 import ProjectSection from './components/Sections/ProjectSection';
 import CareerSection from './components/Sections/CareerSection';
+import SideProjectSection from './components/Sections/SideProjectSection';
+import ProjectGroupBanner from './components/Sections/ProjectGroupBanner';
 import CertSection from './components/Sections/CertSection';
 import EducationSection from './components/Sections/EducationSection';
 import Footer from './components/Common/Footer';
 import FloatingTopBtn from './components/Common/FloatingTopBtn';
 import ProjectDetailPage from './components/ProjectDetail/ProjectDetailPage';
+
+const allProjects = [...portfolioData.projects, ...portfolioData.sideProjects];
 
 function HomeView({ darkMode, setDarkMode }) {
   const [activeSection, setActiveSection] = useState('profile');
@@ -100,13 +104,23 @@ function HomeView({ darkMode, setDarkMode }) {
           <div className="h-px bg-slate-200 dark:bg-slate-800 flex-1" />
         </div>
 
-        {/* 프로젝트 1 & 2 요약 */}
-        {portfolioData.projects.map((proj) => (
-          <ProjectSection key={proj.id} project={proj} />
-        ))}
-
-        {/* 경력 사항 */}
         <CareerSection careers={portfolioData.careers} />
+
+        <section id="main-projects" aria-labelledby="main-projects-heading" className="scroll-mt-24 pt-4 pb-12">
+          <div className="glass-card rounded-sm p-6 sm:p-8 md:p-10 border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70">
+          <ProjectGroupBanner
+            id="main-projects-heading"
+            label="Selected Projects"
+            title="주요 프로젝트"
+            count={portfolioData.projects.length}
+          />
+          {portfolioData.projects.map((proj) => (
+            <ProjectSection key={proj.id} project={proj} />
+          ))}
+          </div>
+        </section>
+
+        <SideProjectSection projects={portfolioData.sideProjects} />
 
         {/* 활동 및 교육 */}
         <EducationSection education={portfolioData.education} />
@@ -150,12 +164,10 @@ export default function App() {
   const location = useLocation();
   useEffect(() => {
     // 1. 현재 라우트에 따른 동적 페이지 제목 설정
-    let pageTitle = "박성국's 포트폴리오 | Backend Developer";
-    if (location.pathname.includes('project-1')) {
-      pageTitle = "모두의 플리 (MOPL) 상세 | 박성국's 포트폴리오";
-    } else if (location.pathname.includes('project-2')) {
-      pageTitle = "모뉴 (MONEW) 상세 | 박성국's 포트폴리오";
-    }
+    const project = allProjects.find(({ id }) => location.pathname === `/project/${id}`);
+    const pageTitle = project
+      ? `${project.title} 상세 | 박성국's 포트폴리오`
+      : "박성국's 포트폴리오 | Backend Developer";
     document.title = pageTitle;
 
     // 2. GA4에 명시적으로 page_view 이벤트 발송
@@ -163,7 +175,7 @@ export default function App() {
       window.gtag('event', 'page_view', {
         page_title: pageTitle,
         page_location: window.location.href,
-        page_path: location.pathname, // '/' or '/project/project-1' or '/project/project-2'
+        page_path: location.pathname,
       });
     }
   }, [location]);
@@ -178,7 +190,7 @@ export default function App() {
         path="/project/:id"
         element={
           <ProjectDetailPage
-            projects={portfolioData.projects}
+            projects={allProjects}
             profile={portfolioData.profile}
             darkMode={darkMode}
             setDarkMode={setDarkMode}

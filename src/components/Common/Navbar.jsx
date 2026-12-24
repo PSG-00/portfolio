@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Sun, Moon, Sparkles, Menu, X } from 'lucide-react';
-import InfraStatusBadge from './InfraStatusBadge';
 
 export default function Navbar({ name, quickNavItems, activeSection, onNavigate, darkMode, setDarkMode }) {
   const [scrolled, setScrolled] = useState(false);
@@ -46,7 +45,7 @@ export default function Navbar({ name, quickNavItems, activeSection, onNavigate,
           </button>
 
           {/* 데스크톱 메뉴 링크들 (스크롤 내렸을 때 특히 유용) */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-1">
             {quickNavItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -65,9 +64,13 @@ export default function Navbar({ name, quickNavItems, activeSection, onNavigate,
             })}
           </div>
 
-          {/* 우측 도구 모음: 인프라 상태 뱃지 & 다크모드 토글 & 모바일 햄버거 메뉴 */}
+          {/* 우측 도구 모음: 다크모드 토글 & 모바일 햄버거 메뉴 */}
           <div className="flex items-center gap-2">
-            <InfraStatusBadge />
+            {import.meta.env.DEV && (
+              <span className="rounded-sm border border-slate-200 px-2 py-1 text-xs font-semibold text-slate-600 dark:border-slate-700 dark:text-slate-300">
+                로컬 미리보기
+              </span>
+            )}
 
             <button
               onClick={() => setDarkMode(!darkMode)}
@@ -81,7 +84,7 @@ export default function Navbar({ name, quickNavItems, activeSection, onNavigate,
             {/* 모바일 햄버거 버튼 */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 lg:hidden transition-colors"
+              className="p-2 rounded-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 xl:hidden transition-colors"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -92,7 +95,7 @@ export default function Navbar({ name, quickNavItems, activeSection, onNavigate,
 
       {/* 모바일 드롭다운 메뉴 */}
       {mobileMenuOpen && (
-        <div className="lg:hidden px-4 pt-2 pb-4 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 space-y-1">
+        <div className="xl:hidden px-4 pt-2 pb-4 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 space-y-1">
           {quickNavItems.map((item) => {
             const isActive = activeSection === item.id;
             return (

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Real-time quiz room</title>
+  <desc id="desc">Fifty players share a room over WebSocket. The server manages answers and restores player sessions.</desc>
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0v36" fill="none" stroke="#1e3a56"/></pattern>
+  </defs>
+  <rect width="960" height="540" fill="#0c2036"/>
+  <rect width="960" height="540" fill="url(#grid)" opacity=".48"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="58" y="68" fill="#7dd3fc" font-size="18" letter-spacing="4">QUIZ GAME / REAL-TIME ROOM</text>
+    <text x="58" y="135" fill="#f8fafc" font-size="48" font-weight="700">50 players. One room.</text>
+    <text x="60" y="175" fill="#b9cbdd" font-size="22">Live gameplay with session recovery.</text>
+    <g fill="#132d48" stroke="#406784" stroke-width="2">
+      <rect x="58" y="246" width="244" height="112" rx="11"/>
+      <rect x="358" y="246" width="244" height="112" rx="11"/>
+      <rect x="658" y="246" width="244" height="112" rx="11"/>
+    </g>
+    <g fill="#7dd3fc" font-size="32" text-anchor="middle"><text x="330" y="312">↔</text><text x="630" y="312">↔</text></g>
+    <g fill="#f8fafc" font-size="23" font-weight="650" text-anchor="middle">
+      <text x="180" y="290">Players</text><text x="480" y="290">WebSocket</text><text x="780" y="290">Game server</text>
+    </g>
+    <g fill="#b9cbdd" font-size="17" text-anchor="middle">
+      <text x="180" y="327">Move / answer / rejoin</text><text x="480" y="327">State changes</text><text x="780" y="327">Judge / save / restore</text>
+    </g>
+    <text x="60" y="442" fill="#7dd3fc" font-size="20">Node.js / Three.js / GCP / PM2</text>
+  </g>
+</svg>

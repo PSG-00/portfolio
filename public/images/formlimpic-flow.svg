@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Formlimpic admission flow</title>
+  <desc id="desc">A sequenced submission is written to the WAL before acknowledgment. PostgreSQL projection runs separately.</desc>
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0v36" fill="none" stroke="#1e3a56" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="m0 1 8 4-8 4Z" fill="#7dd3fc"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#0c2036"/>
+  <rect width="960" height="540" fill="url(#grid)" opacity=".48"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="58" y="68" fill="#7dd3fc" font-size="18" letter-spacing="4">FORMLIMPIC / ADMISSION FLOW</text>
+    <text x="58" y="135" fill="#f8fafc" font-size="48" font-weight="700">Durable submission</text>
+    <text x="60" y="175" fill="#b9cbdd" font-size="22">Sequence requests before committing them in groups.</text>
+    <g fill="#132d48" stroke="#406784" stroke-width="2">
+      <rect x="58" y="236" width="244" height="92" rx="11"/>
+      <rect x="358" y="236" width="244" height="92" rx="11"/>
+      <rect x="658" y="236" width="244" height="92" rx="11"/>
+      <rect x="358" y="398" width="244" height="82" rx="11"/>
+    </g>
+    <g stroke="#7dd3fc" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M310 282h37"/>
+      <path d="M610 282h37"/>
+      <path d="M480 336v51"/>
+    </g>
+    <g fill="#f8fafc" font-size="23" font-weight="650" text-anchor="middle">
+      <text x="180" y="275">Order submission</text>
+      <text x="480" y="275">WAL group commit</text>
+      <text x="780" y="275">Return receipt</text>
+      <text x="480" y="432">PostgreSQL</text>
+    </g>
+    <g fill="#b9cbdd" font-size="17" text-anchor="middle">
+      <text x="180" y="303">Server time + sequence</text>
+      <text x="480" y="303">Durable disk sync</text>
+      <text x="780" y="303">After disk sync</text>
+      <text x="480" y="456">Async projection</text>
+    </g>
+  </g>
+</svg>

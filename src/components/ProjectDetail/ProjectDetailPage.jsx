@@ -104,7 +104,7 @@ export default function ProjectDetailPage({ projects, profile, darkMode, setDark
 
               {/* 기술 스택 태그 */}
               <div className="flex flex-wrap gap-1.5 pt-2">
-                {project.techStack.map((tech, idx) => (
+                {(project.techStack ?? project.skills).map((tech, idx) => (
                   <span
                     key={idx}
                     className="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700"
@@ -149,7 +149,7 @@ export default function ProjectDetailPage({ projects, profile, darkMode, setDark
         {/* 1. 나의 역할 및 인프라 아키텍처 섹션 */}
         <RoleOverviewSection
           myRole={project.myRole}
-          techStack={project.techStack}
+          techStack={project.techStack ?? project.skills}
         />
 
         {/* 2. 핵심 기술적 도전 및 트러블슈팅 (ACT 기반 3단계 스토리) */}

@@ -13,20 +13,24 @@ export const portfolioData = {
   },
   "about": {
     "badge": "About Me",
-    "headline": "장애에 대비하는 설계,\n안정적으로 이어지는 서비스.",
-    "description": "대용량 미디어 데이터 수집 환경에서 외부 장애를 격리하고, 유실 없는 복구 파이프라인을 구축했습니다\n10만 건 규모의 데이터와 200명 동시 사용자 환경에서 K6로 병목을 진단하고, 검색 응답 지연을 98.7% 단축시켰습니다\nAWS 무중단 배포로 가용성을 확보하고, 고비용 워크로드는 온프레미스 환경으로 구축하여 비용 효율을 극대화했습니다",
+    "headline": "장애에 대비하는 설계, 안정적으로 이어지는 서비스.",
+    "description": "대용량 미디어 데이터를 수집하면서 외부 API 장애를 격리하고, 실패 지점부터 데이터를 유실 없이 다시 수집하는 복구 파이프라인을 구축했습니다.\n데이터 10만 건과 동시 사용자 200명 조건에서 k6로 병목을 진단해 검색 응답 시간 P95를 98.7% 단축했습니다.\nAWS에서 무중단 배포를 구성하고, 클라우드 비용이 큰 워크로드를 운영할 사내 온프레미스 서버를 구축했습니다.\n복제 환경에서 이중화와 배포를 검증하고, 사내망 연결 장애를 감지하는 클라우드 모니터를 구축했습니다.",
     "highlights": [
       {
-        "label": "장애 격리 & 복구",
-        "desc": "외부 API 실패 격리 · Spring Batch 무유실 복구"
-      },
-      {
         "label": "트래픽 성능 최적화",
-        "desc": "K6 · Elasticsearch\nP95 응답 지연 98.7% 단축"
+        "desc": "k6로 검색 병목 진단 · Elasticsearch 적용으로 P95 1,020ms → 13.02ms"
       },
       {
         "label": "고가용성 인프라",
-        "desc": "AWS ALB · ECS 무중단 배포\nGitHub Actions CI/CD"
+        "desc": "AWS ALB·ECS 무중단 배포 · 온프레미스 복제 환경에서 서비스 이중화 검증"
+      },
+      {
+        "label": "장애 격리 및 복구",
+        "desc": "외부 API 수집 실패 격리 · Spring Batch 실패 지점 재처리 · 사내망 장애 감지"
+      },
+      {
+        "label": "서비스 개발 및 QA",
+        "desc": "폼림픽 접수 순서 판정 · TCG 배송지 API 연동 및 모바일 QA · 퀴즈 게임 WebSocket 재접속 복구"
       }
     ],
     "skills": [
@@ -39,8 +43,12 @@ export const portfolioData = {
       "Elasticsearch",
       "Docker",
       "AWS (ALB, ECS)",
+      "Python",
       "GitHub Actions",
-      "K6"
+      "GitLab CI/CD",
+      "HAProxy",
+      "WireGuard",
+      "k6"
     ]
   },
   "quickNavItems": [
@@ -51,22 +59,22 @@ export const portfolioData = {
       "desc": "소개 및 인프라 운영"
     },
     {
-      "id": "project-1",
-      "label": "모두의 플리",
-      "category": "Project",
-      "desc": "글로벌 컨텐츠 평점 플랫폼"
-    },
-    {
-      "id": "project-2",
-      "label": "모뉴",
-      "category": "Project",
-      "desc": "키워드 기반 뉴스 수집 플랫폼"
-    },
-    {
       "id": "career",
       "label": "경력",
       "category": "Career",
-      "desc": "실무 인턴 이력"
+      "desc": "서비스 개발·QA 및 사내 인프라"
+    },
+    {
+      "id": "main-projects",
+      "label": "주요 프로젝트",
+      "category": "Selected Projects",
+      "desc": "모두의 플리·폼림픽·모뉴"
+    },
+    {
+      "id": "side-projects",
+      "label": "사이드 프로젝트",
+      "category": "Side Projects",
+      "desc": "퀴즈 게임·게시글 아카이브"
     },
     {
       "id": "education",
@@ -114,7 +122,6 @@ export const portfolioData = {
         "Grafana"
       ],
       "links": {
-        "demo": "https://mopl.psg-dev.site",
         "github": "https://github.com/PSG-00/sb10-mopl-team1"
       },
       "myRole": {
@@ -397,8 +404,252 @@ export const portfolioData = {
       ]
     },
     {
-      "id": "project-2",
+      "id": "formlimpic",
       "number": "02",
+      "badge": "대표 개인 프로젝트",
+      "title": "폼림픽 (Formlimpic)",
+      "subtitle": "정각 동시 제출을 재현하는 선착순 폼 훈련 서비스",
+      "period": "2026.10.06 ~ 현재",
+      "role": "접수 구조 설계·장애 재현·부하 검증",
+      "image": "./images/formlimpic-home.png",
+      "description": "정각 선착순 제출 연습 서비스. 실사용 피드백을 반영한 접수 흐름 개선.",
+      "keyFeatures": [
+        "실사용 운영 · 약 80명 동시 신청을 여러 차례 진행",
+        "로컬 무지연 부하 · 1,000건 성공 및 접수 순서와 최종 순위 전건 일치",
+        "접수 기록을 디스크에 저장한 뒤 접수증 반환 및 PostgreSQL 비동기 반영",
+        "100건 집중 제출 6회 모두 접수 · 1위와 100위 접수 시각 차이 중앙값 37.80ms"
+      ],
+      "techStack": [
+        "Java 17",
+        "Spring Boot",
+        "PostgreSQL",
+        "k6",
+        "GCP",
+        "Caddy"
+      ],
+      "links": {
+        "github": "https://github.com/PSG-00/formlimpic"
+      },
+      "myRole": {
+        "headline": "접수 순서와 저장 완료 시점을 분리했습니다",
+        "summary": "접수 구조를 설계하고 AI를 활용해 초기 구현을 진행했습니다. 이후 장애 주입과 부하 비교로 접수 안정성을 검증했습니다.",
+        "keyResponsibilities": [
+          {
+            "title": "접수 순서 확정",
+            "desc": "무지연 모드에서 제출 내용을 읽은 직후 메모리에서 접수 시각과 번호를 부여합니다. 최종 순위는 접수 번호를 기준으로 계산합니다."
+          },
+          {
+            "title": "접수 기록과 DB 반영",
+            "desc": "접수 데이터를 큐에 넣어 디스크 로그(WAL)에 묶어서 저장합니다. 기록이 끝나면 접수증을 반환하고 PostgreSQL에 비동기로 반영합니다. 다시 제출하면 기존 접수증을 반환합니다."
+          },
+          {
+            "title": "요청 경로와 매크로 대응",
+            "desc": "GCP VM에서 운영하고 제출 요청은 Cloudflare DNS only로 원본에 연결합니다. Spring Servlet 필터에서 IP별 초·분 단위 요청량을 제한합니다."
+          },
+          {
+            "title": "실사용과 참여자 피드백",
+            "desc": "약 80명이 동시에 신청하는 운영을 여러 차례 진행했습니다. 진행 후 참여자 인터뷰를 통해 체감 지연이 없었음을 확인했습니다."
+          }
+        ]
+      },
+      "acts": [
+        {
+          "actNumber": "ACT 01",
+          "title": "접수 순서와 데이터 영속화",
+          "category": "CONCURRENCY & PERSISTENCE",
+          "problemHypothesis": {
+            "theme": "정각에 집중되는 신청의 순서 판정과 기록",
+            "painPoints": [
+              {
+                "id": "PAIN POINT 01",
+                "title": "동시 제출 순서",
+                "desc": "무지연 집중 시험에서 서버가 요청 처리를 시작한 순서와 접수 순번이 달라지는 사례를 확인했습니다."
+              },
+              {
+                "id": "PAIN POINT 02",
+                "title": "응답과 디스크 기록",
+                "desc": "디스크 쓰기를 멈춰도 접수증이 반환돼, 재시작하면 이미 접수된 신청이 사라지는 문제를 재현했습니다."
+              },
+              {
+                "id": "PAIN POINT 03",
+                "title": "DB 반영 지연",
+                "desc": "DB 반영 작업이 접수 경로의 대기 시간을 늘릴 수 있습니다."
+              }
+            ],
+            "hypotheses": [
+              {
+                "id": "H1",
+                "title": "단일 JVM 순서 판정",
+                "desc": "완전한 본문을 읽은 뒤 접수 시각과 순번을 함께 기록합니다."
+              },
+              {
+                "id": "H2",
+                "title": "그룹 커밋",
+                "desc": "대기 중인 신청을 묶어 디스크에 기록한 뒤 접수증을 반환합니다."
+              },
+              {
+                "id": "H3",
+                "title": "DB 작업 분리",
+                "desc": "저널에서 PostgreSQL 데이터를 별도로 갱신합니다."
+              }
+            ]
+          },
+          "solution": {
+            "title": "접수 번호 부여 → 디스크 기록 → 접수증 반환",
+            "pipeline": [
+              {
+                "step": "01",
+                "title": "접수 판정",
+                "desc": "무지연 모드에서는 본문 역직렬화 직후 시각과 접수 번호를 기록하고, 훈련 모드는 비동기 랜덤 지연 후 기록합니다.",
+                "tech": "Java / synchronized"
+              },
+              {
+                "step": "02",
+                "title": "저널 기록",
+                "desc": "큐에 모인 신청을 디스크 로그(WAL)에 묶어서 기록합니다.",
+                "tech": "WAL / Group Commit"
+              },
+              {
+                "step": "03",
+                "title": "DB 반영",
+                "desc": "디스크 기록을 완료한 신청만 PostgreSQL에 비동기로 반영합니다.",
+                "tech": "PostgreSQL / JDBC"
+              }
+            ],
+            "technicalHighlights": [
+              {
+                "name": "기록 실패 대응",
+                "desc": "디스크 쓰기에 실패하면 후속 기록을 중단하고, 로그 번호를 검사해 중간 누락을 감지합니다."
+              },
+              {
+                "name": "대기열 상한",
+                "desc": "기록 대기 중이거나 쓰고 있는 이벤트를 합쳐 4,096건까지 허용합니다."
+              }
+            ],
+            "codeSnippets": []
+          },
+          "result": {
+            "title": "로컬 집중 제출 100건을 6회 모두 접수",
+            "summary": "Core Ultra 5 125H 노트북에서 HTTP 연결 100개를 미리 열고 랜덤 지연을 끈 상태로 측정했습니다.",
+            "metrics": [
+              {
+                "label": "1위와 100위 접수 시각 차이",
+                "value": "37.80ms",
+                "desc": "100건씩 6회 측정한 중앙값"
+              },
+              {
+                "label": "가장 짧았던 회차의 접수 시각 차이",
+                "value": "20.89ms",
+                "desc": "첫 요청과 마지막 요청의 전송 호출 간격 21.80ms"
+              },
+              {
+                "label": "서버 접수 순서와 최종 순위",
+                "value": "1,000 / 1,000",
+                "desc": "별도 로컬 무지연 집중 시험에서 전건 일치"
+              }
+            ]
+          }
+        },
+        {
+          "actNumber": "ACT 02",
+          "title": "실사용 검증과 요청 경로",
+          "category": "LIVE OPERATION",
+          "problemHypothesis": {
+            "theme": "정각 신청의 체감 지연과 매크로성 연속 요청",
+            "painPoints": [
+              {
+                "id": "PAIN POINT 01",
+                "title": "요청 경로 지연",
+                "desc": "즉각적인 반응이 필요한 제출에 해외 프록시 경유가 부담이 됐습니다."
+              },
+              {
+                "id": "PAIN POINT 02",
+                "title": "과도한 요청",
+                "desc": "짧은 시간의 연속 호출을 제한할 필요가 있었습니다."
+              },
+              {
+                "id": "PAIN POINT 03",
+                "title": "실사용 피드백",
+                "desc": "실제 신청 환경에서 참여자가 느끼는 지연을 확인해야 했습니다."
+              }
+            ],
+            "hypotheses": [
+              {
+                "id": "H1",
+                "title": "직접 연결",
+                "desc": "Cloudflare DNS only로 GCP 원본에 연결합니다."
+              },
+              {
+                "id": "H2",
+                "title": "애플리케이션 제한",
+                "desc": "IP별 초·분 단위 요청량을 제한합니다."
+              },
+              {
+                "id": "H3",
+                "title": "반복 운영과 인터뷰",
+                "desc": "여러 차례 신청 운영 후 참여자 의견을 확인합니다."
+              }
+            ]
+          },
+          "solution": {
+            "title": "GCP 배포와 약 80명 동시 신청 운영",
+            "pipeline": [
+              {
+                "step": "01",
+                "title": "배포",
+                "desc": "GCP VM에 배포하고 원본 연결 경로를 구성합니다.",
+                "tech": "GCP / Caddy"
+              },
+              {
+                "step": "02",
+                "title": "요청 제한",
+                "desc": "과도한 호출에 HTTP 429와 일시 차단을 적용합니다.",
+                "tech": "Servlet Filter"
+              },
+              {
+                "step": "03",
+                "title": "운영 확인",
+                "desc": "약 80명 동시 신청을 여러 차례 진행하고 인터뷰합니다.",
+                "tech": "실사용 운영"
+              }
+            ],
+            "technicalHighlights": [
+              {
+                "name": "검증 기준",
+                "desc": "응답 시간 수치는 별도 부하 시험으로 확인하고, 실사용 결과는 참여자 인터뷰로 기록합니다."
+              }
+            ],
+            "codeSnippets": []
+          },
+          "result": {
+            "title": "반복 운영 후 인터뷰에서 체감 지연이 없음을 확인",
+            "summary": "안정성 수정 전 실제 운영에서 약 80명이 동시에 신청한 회차를 여러 번 진행했습니다.",
+            "benchmarkImages": [
+              {
+                "src": "./images/formlimpic-results.png",
+                "title": "실서비스 순위표",
+                "desc": "마감 후 순위, 접수 시각, 조기 제출 여부를 표시한 화면."
+              }
+            ],
+            "metrics": [
+              {
+                "label": "동시 신청",
+                "value": "약 80명",
+                "desc": "여러 차례 실사용 운영"
+              },
+              {
+                "label": "참여자 피드백",
+                "value": "체감 지연 없음",
+                "desc": "운영 후 인터뷰 확인"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "project-2",
+      "number": "03",
       "badge": "팀 협업 프로젝트",
       "teamSize": "5인 협업 프로젝트",
       "title": "모뉴 (MONEW)",
@@ -427,7 +678,6 @@ export const portfolioData = {
         "Gemini API"
       ],
       "links": {
-        "demo": "https://monew.psg-dev.site",
         "github": "https://github.com/PSG-00/sb10-monew-team05"
       },
       "myRole": {
@@ -681,7 +931,349 @@ export const portfolioData = {
       ]
     }
   ],
+  "sideProjects": [
+    {
+      "id": "quiz-show",
+      "number": "S1",
+      "badge": "사이드 프로젝트",
+      "title": "퀴즈 게임",
+      "subtitle": "정원 50명의 실시간 멀티플레이 퀴즈",
+      "period": "2026",
+      "role": "실시간 통신·연결 복구·배포 및 운영",
+      "image": "./images/quiz-lobby.png",
+      "screenshots": [
+        { "src": "./images/quiz-playtest.png", "title": "부하 테스트 대기실" }
+      ],
+      "description": "WebSocket 기반 실시간 퀴즈, 참가자 재접속·게임 방 복원과 다중 문제 유형 제공.",
+      "keyFeatures": [
+        "실시간 게임: WebSocket 기반 위치·답안 동기화",
+        "연결 복구: 재접속 시 자리·답안 유지 및 서버 재시작 후 방 복원",
+        "전송량 최적화: 동일 도메인 50접속·30초 시험에서 월드 수신량 75.3% 감소",
+        "실사용 검증: 정원 50명 실접속에서 튕김 없이 게임 진행 확인"
+      ],
+      "techStack": [
+        "Node.js",
+        "Express",
+        "WebSocket",
+        "Three.js",
+        "GCP",
+        "PM2"
+      ],
+      "links": {
+        "github": "https://github.com/PSG-00/quiz-game"
+      },
+      "myRole": {
+        "headline": "참가자의 접속과 게임 진행 상태를 함께 관리했습니다",
+        "summary": "서버 판정·실시간 통신·연결 복구와 GCP 배포 환경 구현.",
+        "keyResponsibilities": [
+          {
+            "title": "50명 실접속 운영",
+            "desc": "실제 참가자로 정원 50명을 채워 게임을 진행했고, 참가자가 튕기는 현상 없이 운영되는 것을 확인했습니다."
+          },
+          {
+            "title": "연결 복구와 방 복원",
+            "desc": "서버가 재접속 토큰으로 참가자를 확인해 기존 자리와 답안 상태를 복구합니다. 진행 중인 방을 주기적으로 저장하고 서버 재시작 뒤 복원합니다."
+          },
+          {
+            "title": "변경분 전송",
+            "desc": "전체 위치 방송을 변경분 중심 전송으로 바꿨습니다. 별도 자동화 시험에서 같은 공개 도메인의 50접속·30초 월드 데이터 수신량을 75.3% 줄였습니다."
+          },
+          {
+            "title": "직결 경로 운영",
+            "desc": "게임 WebSocket에 Cloudflare DNS only 경로를 적용했습니다. GCP VM의 PM2에서 앱을 운영하고 GitHub Actions로 배포합니다."
+          }
+        ]
+      },
+      "acts": [
+        {
+          "actNumber": "ACT 01",
+          "title": "재접속과 게임 상태 복구",
+          "category": "SESSION RECOVERY",
+          "problemHypothesis": {
+            "theme": "연결이 끊겨도 참가자의 자리와 답안을 이어가기",
+            "painPoints": [
+              {
+                "id": "PAIN POINT 01",
+                "title": "참가 자격 복구",
+                "desc": "새 연결에서도 기존 참가자임을 확인해야 합니다."
+              },
+              {
+                "id": "PAIN POINT 02",
+                "title": "게임 상태 유지",
+                "desc": "연결·재시작 때 답안과 라운드가 소실될 수 있습니다."
+              },
+              {
+                "id": "PAIN POINT 03",
+                "title": "실접속 안정성",
+                "desc": "정원 전체가 참여할 때 진행 상태를 확인해야 합니다."
+              }
+            ],
+            "hypotheses": [
+              {
+                "id": "H1",
+                "title": "복귀 토큰",
+                "desc": "서버가 토큰으로 기존 참가자를 확인합니다."
+              },
+              {
+                "id": "H2",
+                "title": "상태 저장·복원",
+                "desc": "진행 중인 방을 저장하고 다시 불러옵니다."
+              },
+              {
+                "id": "H3",
+                "title": "정원 실사용",
+                "desc": "실제 참가자로 50명을 채워 게임을 진행합니다."
+              }
+            ]
+          },
+          "solution": {
+            "title": "참가자 확인 → 상태 복구 → 게임 재개",
+            "pipeline": [
+              {
+                "step": "01",
+                "title": "참가자 확인",
+                "desc": "재접속 토큰으로 기존 자리와 참가 자격을 확인합니다.",
+                "tech": "WebSocket / Session"
+              },
+              {
+                "step": "02",
+                "title": "방 복원",
+                "desc": "진행 중인 라운드와 답안 상태를 저장하고 복원합니다.",
+                "tech": "Node.js / PM2"
+              },
+              {
+                "step": "03",
+                "title": "운영 확인",
+                "desc": "50명 실접속에서 참가자 튕김 없이 진행을 확인했습니다.",
+                "tech": "실사용 운영"
+              }
+            ],
+            "technicalHighlights": [
+              {
+                "name": "서버 판정",
+                "desc": "답안과 라운드 결과는 서버 상태를 기준으로 처리합니다."
+              },
+              {
+                "name": "복구 시나리오",
+                "desc": "별도 격리 시험에서 동시 복귀와 강제 종료 후 복원을 확인했습니다."
+              }
+            ],
+            "codeSnippets": []
+          },
+          "result": {
+            "title": "정원 50명 실접속에서 튕김 없이 게임 진행 확인",
+            "summary": "실제 참가자로 정원을 채워 진행한 운영 기록과 별도 연결 복구 시험을 활용했습니다.",
+            "metrics": [
+              {
+                "label": "실접속 인원",
+                "value": "50명",
+                "desc": "정원 전체 참여"
+              },
+              {
+                "label": "운영 확인",
+                "value": "튕김 없이 진행",
+                "desc": "해당 실사용 운영에서 확인"
+              }
+            ]
+          }
+        },
+        {
+          "actNumber": "ACT 02",
+          "title": "위치 변경분 전송과 직결 경로",
+          "category": "NETWORK OPTIMIZATION",
+          "problemHypothesis": {
+            "theme": "실시간 위치 방송의 전송량 감소",
+            "painPoints": [
+              {
+                "id": "PAIN POINT 01",
+                "title": "전체 상태 반복 전송",
+                "desc": "매번 모든 위치를 보내면 인원이 늘수록 데이터가 커집니다."
+              },
+              {
+                "id": "PAIN POINT 02",
+                "title": "느린 연결의 누적",
+                "desc": "오래된 위치 데이터가 쌓이면 현재 상태를 따라잡기 어렵습니다."
+              },
+              {
+                "id": "PAIN POINT 03",
+                "title": "해외 프록시 경유",
+                "desc": "게임 입력과 상태 동기화에 추가 지연이 생길 수 있습니다."
+              }
+            ],
+            "hypotheses": [
+              {
+                "id": "H1",
+                "title": "변경분 방송",
+                "desc": "달라진 위치와 상태만 전달합니다."
+              },
+              {
+                "id": "H2",
+                "title": "최신 상태 복구",
+                "desc": "응답 상태를 확인하고 최신 전체 상태로 재개합니다."
+              },
+              {
+                "id": "H3",
+                "title": "WebSocket 직결",
+                "desc": "DNS only 경로로 GCP VM에 연결합니다."
+              }
+            ]
+          },
+          "solution": {
+            "title": "변경분 전송과 연결별 흐름 제어",
+            "pipeline": [
+              {
+                "step": "01",
+                "title": "변경 추출",
+                "desc": "전체 스냅샷 이후 달라진 좌표와 상태를 방송합니다.",
+                "tech": "WORLD_DELTA"
+              },
+              {
+                "step": "02",
+                "title": "흐름 제어",
+                "desc": "느린 연결은 전송을 조절하고 최신 상태로 복구합니다.",
+                "tech": "ACK / Snapshot"
+              },
+              {
+                "step": "03",
+                "title": "직접 연결",
+                "desc": "게임 WebSocket을 GCP 원본에 직접 연결합니다.",
+                "tech": "DNS only / GCP"
+              }
+            ],
+            "technicalHighlights": [
+              {
+                "name": "동일 조건 비교",
+                "desc": "같은 공개 도메인의 50접속·30초 자동화 시험에서 월드 수신량을 비교했습니다."
+              }
+            ],
+            "codeSnippets": []
+          },
+          "result": {
+            "title": "월드 데이터 수신량 75.3% 감소",
+            "summary": "동일 도메인 50접속·30초 자동화 시험에서 142.55MB → 35.17MB로 감소했습니다.",
+            "benchmarkImages": [
+              {
+                "src": "./images/quiz-lobby.png",
+                "title": "퀴즈 게임 테스트 방 목록",
+                "desc": "봇 48명과 참가자 2명으로 구성한 테스트 방."
+              },
+              {
+                "src": "./images/quiz-playtest.png",
+                "title": "퀴즈 게임 부하 테스트 대기실",
+                "desc": "부하 테스트용 참가자들이 입장한 게임 대기실."
+              }
+            ],
+            "metrics": [
+              {
+                "label": "적용 전",
+                "value": "142.55MB",
+                "desc": "전체 월드 수신량"
+              },
+              {
+                "label": "적용 후",
+                "value": "35.17MB",
+                "desc": "동일 도메인·접속수·기간 조건"
+              }
+            ]
+          }
+        }
+      ],
+      "skills": [
+        "Node.js",
+        "Express",
+        "WebSocket",
+        "Three.js",
+        "GCP",
+        "PM2"
+      ],
+      "url": "https://github.com/PSG-00/quiz-game",
+      "linkLabel": "GitHub 보기"
+    },
+    {
+      "id": "post-archive",
+      "number": "S2",
+      "badge": "사이드 프로젝트",
+      "title": "게시글 아카이브",
+      "subtitle": "게시글 검색과 급상승 토픽을 제공하는 아카이브",
+      "period": "2026",
+      "role": "수집·검색·트렌드 분석 및 운영",
+      "screenshots": [
+        { "src": "./images/archive-trends.png", "title": "실시간 급상승 토픽" }
+      ],
+      "description": "90일 게시글 수집·검색, 급상승 토픽 분석과 Discord 알림 제공. AWS EC2·Cloudflare 환경에서 운영.",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "AWS EC2"
+      ],
+      "url": "https://archive.rescene.online/",
+      "linkLabel": "서비스 보기",
+      "links": { "demo": "https://archive.rescene.online/" },
+      "myRole": {
+        "headline": "게시글 검색과 급상승 토픽 분석",
+        "summary": "게시글 수집부터 PostgreSQL 검색, 토픽 감지와 운영 규칙 관리까지 구성.",
+        "keyResponsibilities": [
+          { "title": "검색 범위 확장", "desc": "최근 90일 게시글을 보관하고 작성자 ID와 제목·본문으로 검색할 수 있도록 구성." },
+          { "title": "반복 표현 분리", "desc": "상시어와 복사 문구를 자동 학습하고, 관리자 화면에서 제외 규칙과 보호 단어 관리." }
+        ]
+      },
+      "acts": [
+        {
+          "actNumber": "ACT 01",
+          "title": "급상승 토픽 감지와 운영 규칙",
+          "category": "TREND DETECTION",
+          "problemHypothesis": {
+            "theme": "평소 자주 쓰는 표현과 새로 급증한 키워드 구분",
+            "painPoints": [
+              { "id": "PAIN POINT 01", "title": "반복 표현의 영향", "desc": "상시어와 복사 문구가 반복되면 실제로 급증한 키워드가 묻힐 수 있음." }
+            ],
+            "hypotheses": [
+              { "id": "H1", "title": "평소 빈도와 비교", "desc": "직전 24시간을 기준으로 증가 폭을 계산하고, 반복 표현은 학습 규칙으로 분리." }
+            ]
+          },
+          "solution": {
+            "title": "최근 90분과 직전 24시간 비교",
+            "pipeline": [
+              { "step": "01", "title": "빈도 비교", "desc": "두 구간에서 키워드가 포함된 게시글 비율을 비교.", "tech": "90분 / 24시간" },
+              { "step": "02", "title": "반복 표현 필터링", "desc": "상시어와 복사 문구는 제외하고, 보호 단어는 운영자가 직접 관리.", "tech": "패턴 학습 노트" },
+              { "step": "03", "title": "토픽 발행", "desc": "관련 키워드를 묶어 트렌드 화면에 표시하고 Discord로 알림.", "tech": "Discord Webhook" }
+            ]
+          },
+          "result": {
+            "title": "급상승 토픽과 분석 규칙을 화면에서 확인",
+            "summary": "공개 트렌드 화면과 운영자가 반복 표현·보호 단어를 관리하는 화면.",
+            "benchmarkImages": [
+              { "src": "./images/archive-trends.png", "title": "실시간 급상승 토픽", "desc": "관련 글, 연관 키워드와 평소 대비 증가 배율 표시." },
+              { "src": "./images/archive-learning.png", "title": "관리자 패턴 학습 노트", "desc": "반복 문구, 상시어, 수동 제외 규칙과 보호 단어 관리." }
+            ]
+          }
+        }
+      ]
+    }
+  ],
   "careers": [
+    {
+      "period": "2026.10.01 - 2026.10.30",
+      "company": "주식회사 코드명인",
+      "role": "TCG 서비스 개발·QA 및 사내 인프라",
+      "type": "인턴",
+      "description": "TCG 거래 서비스 품질 개선 및 사내 서버·모니터링 환경 구축",
+      "achievements": [
+        "TCG 거래 서비스 QA 및 국내외 배송지 입력 API 연동",
+        "카드 데이터 수집·적재 개선 및 미리보기·롤백 검증 절차 구축",
+        "사내 온프레미스 서버 구축 및 복제 환경에서 이중화·GitLab CI/CD 검증",
+        "WireGuard·2단계 인증을 적용한 클라우드 모니터링 구축"
+      ],
+      "skills": [
+        "Node.js",
+        "Python",
+        "Docker",
+        "GitLab CI/CD",
+        "HAProxy",
+        "WireGuard"
+      ]
+    },
     {
       "period": "2024.09.02 - 2024.12.20",
       "company": "(주)남양에스티엔",
@@ -735,13 +1327,5 @@ export const portfolioData = {
         "멋쟁이사자처럼 교내 및 연합 아이디어톤 참가 (2024.05)"
       ]
     }
-  ],
-  "monitoring": {
-    "uptimeRobotApiKey": "ur3810265-e676d84e3f65a9ea1a6de6d8",
-    "intervalMinutes": 5,
-    "services": [
-      { "id": "mopl", "name": "모두의 플리 (MOPL)", "url": "https://mopl.psg-dev.site" },
-      { "id": "monew", "name": "모뉴 (MONEW)", "url": "https://monew.psg-dev.site" }
-    ]
-  }
+  ]
 };
