@@ -12,7 +12,7 @@ export default function ProfileCard({ profile }) {
   };
 
   return (
-    <div className="profile-panel w-full glass-card rounded-sm p-6   transition-all duration-300 flex flex-col justify-between h-full border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70">
+    <div className="profile-panel w-full glass-card rounded-sm p-6   transition-all duration-300 flex flex-col h-full border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70">
       <div>
         <span className="eyebrow">PROFILE</span>
 
@@ -112,8 +112,8 @@ export default function ProfileCard({ profile }) {
 
           {/* 2행: 이력서 다운로드 버튼 (전체 4칸 차지) */}
           <a
-            href="./resume.pdf"
-            download={`이력서_${profile.name}.pdf`}
+            href="./resume.pdf?v=20261225"
+            download={`${profile.name}_이력서.pdf`}
             className="col-span-4 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-sm bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-all mt-1"
             title="이력서 PDF 다운로드"
           >
@@ -123,8 +123,8 @@ export default function ProfileCard({ profile }) {
 
           {/* 3행: 포트폴리오 다운로드 버튼 (전체 4칸 차지) */}
           <a
-            href="./portfolio.pdf"
-            download={`포트폴리오_${profile.name}.pdf`}
+            href="./portfolio.pdf?v=20261225"
+            download={`${profile.name}_포트폴리오.pdf`}
             className="col-span-4 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-sm bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-sky-600 dark:hover:text-sky-400 border border-slate-200/80 dark:border-slate-700/80 text-xs font-bold transition-all"
             title="포트폴리오 PDF 다운로드"
           >
